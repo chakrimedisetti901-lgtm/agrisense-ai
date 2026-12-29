@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "AgriSense AI — Localized Full-Stack Crop Advisory Assistant",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "tsx watch server/index.ts",
