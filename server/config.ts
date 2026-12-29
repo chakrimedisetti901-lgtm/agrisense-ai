@@ -26,15 +26,22 @@ const generatedDevSecret = crypto.randomBytes(32).toString('hex');
 const supabaseUrl = process.env.SUPABASE_URL?.trim() || '';
 const supabasePublishableKey = process.env.SUPABASE_PUBLISHABLE_KEY?.trim() || '';
 
+const isVercel = Boolean(process.env.VERCEL);
+
 export const config = {
   port: Number(process.env.PORT ?? 3001),
   nodeEnv: process.env.NODE_ENV ?? 'development',
+  isVercel,
   sqliteDbPath: process.env.SQLITE_DB_PATH
     ? path.resolve(process.cwd(), process.env.SQLITE_DB_PATH)
-    : path.resolve(process.cwd(), 'server', 'data', 'agrisense.sqlite'),
+    : isVercel
+      ? '/tmp/agrisense.sqlite'
+      : path.resolve(process.cwd(), 'server', 'data', 'agrisense.sqlite'),
   uploadDir: process.env.UPLOAD_DIR
     ? path.resolve(process.cwd(), process.env.UPLOAD_DIR)
-    : path.resolve(process.cwd(), 'server', 'uploads'),
+    : isVercel
+      ? '/tmp/uploads'
+      : path.resolve(process.cwd(), 'server', 'uploads'),
   sessionSecret: process.env.SESSION_SECRET || generatedDevSecret,
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
   supabaseUrl,
