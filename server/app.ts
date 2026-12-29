@@ -85,7 +85,12 @@ export function createApp(options: CreateAppOptions = {}): express.Express {
       origin: (origin, cb) => {
         if (!origin) return cb(null, true);
         const allowed = config.corsOrigin.split(',').map((s) => s.trim());
-        if (allowed.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+        if (
+          allowed.includes(origin) ||
+          origin.endsWith('.vercel.app') ||
+          origin.startsWith('http://localhost:') ||
+          origin.startsWith('http://127.0.0.1:')
+        ) {
           return cb(null, true);
         }
         return cb(null, false);
