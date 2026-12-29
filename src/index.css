@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1b5e20;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .card-surface {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-forest text-white font-semibold px-4 py-2.5 text-sm shadow-sm hover:bg-forest-800 active:bg-forest-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors touch-target;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-slate-300 text-charcoal font-medium px-4 py-2.5 text-sm hover:bg-slate-50 active:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors touch-target;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-alertred-50 border border-red-200 text-alertred-700 font-medium px-3.5 py-2 text-sm hover:bg-red-100 disabled:opacity-50 transition-colors touch-target;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/20 focus:outline-none transition-colors min-h-[44px];
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-slate-800 mb-1.5;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-expand {
+    display: block !important;
+  }
+}
